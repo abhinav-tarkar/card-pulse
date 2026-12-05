@@ -1,6 +1,6 @@
 # Card Pulse
 
-[![Live](https://img.shields.io/badge/Live_dashboard-open-c6ff3d?style=flat-square&logo=githubpages&logoColor=black)](https://abhinavspambox.github.io/projects/card-pulse/) ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-success?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Live](https://img.shields.io/badge/Live_dashboard-open-c6ff3d?style=flat-square&logo=github&logoColor=black)](https://abhinavspambox.github.io/projects/card-pulse/) ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-success?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 **Banks in India are issuing credit cards faster than people use them.** This project sizes the gap with RBI data and designs a first-90-days activation journey a card issuer could ship.
 
