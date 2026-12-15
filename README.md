@@ -12,10 +12,13 @@
 
 | Measure | Value |
 | --- | --- |
-| Credit cards outstanding, Sep 2026 | 125.3 million |
-| Cards added, Jan → Sep 2026 | +8.65 million (+7.4%) |
+| Credit cards outstanding, Oct 2026 | 126.7 million |
+| Cards added, Jan → Oct 2026 | +10.07 million (+8.6%) |
 | Monthly spend per card, Jan → Sep 2026 | ₹17,145 → ₹16,281 (−5.0%) |
-| Spend per card, Sep 2026 vs Sep 2025 | −14.8% |
+| Spend per card, Oct 2026 (festive month) | ₹19,334, about 3% above Oct 2025 |
+| Spend per card, Sep and Oct 2026 together vs 2025 | about −6% |
+
+Online festive sales began on 23 September in 2025 and 8 October in 2026, so September and October are compared together.
 
 ## The product
 
@@ -54,7 +57,7 @@ To view the dashboard offline, open `index.html` in any browser (double-click it
 
 | File | Contents |
 | --- | --- |
-| `data.csv` | Monthly cards outstanding and spend, Jan–Sep 2026, with source links |
+| `data.csv` | Monthly cards outstanding and spend, Jan–Oct 2026, with source links |
 | `issuers_apr2026.csv` | HDFC Bank, SBI Card and ICICI Bank, April 2026 |
 | `analysis.py` | Spend per card, index and issuer comparison |
 | `index.html` | The dashboard (open in a browser) |
