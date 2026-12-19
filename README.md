@@ -20,6 +20,8 @@
 
 Online festive sales began on 23 September in 2025 and 8 October in 2026, so September and October are compared together.
 
+**By issuer.** Outside the festive month, spend per card fell from January to April at SBI Card (−1.8%), ICICI Bank (−9.7%) and Axis Bank (−4.5%), and rose only 1.5% at HDFC Bank, while all four kept adding cards. HDFC Bank cards average far more spend than Axis Bank cards (about ₹21,700 vs ₹14,300 in January).
+
 ## The product
 
 A 90-day activation journey for new cardholders:
@@ -35,6 +37,10 @@ A 90-day activation journey for new cardholders:
 
 The data shows the gap, not the reason. Next step: 10 interviews with people who got a card in the last year and rarely use it. The hypotheses and interview guide are on the [dashboard](https://abhinav-tarkar.github.io/projects/card-pulse/#discovery). *Status: not yet run.*
 
+## Measuring the fix
+
+The top-ranked feature, the first-spend nudge, is measured in [Activation Lab](https://abhinav-tarkar.github.io/projects/activation-lab/): a funnel, monthly cohorts and an A/B test with a guardrail, on clearly labelled synthetic data.
+
 ## How to use
 
 **1. View it online (no setup).** Open the [live dashboard](https://abhinav-tarkar.github.io/projects/card-pulse/). It works on phones and desktops.
@@ -47,7 +53,7 @@ cd card-pulse
 python3 analysis.py        # on Windows: python analysis.py
 ```
 
-It prints a month-by-month table of cards outstanding, spend and spend per card (with an index where January = 100), the growth in cards since January, and spend per card for HDFC Bank, SBI Card and ICICI Bank.
+It prints a month-by-month table of cards outstanding, spend and spend per card (with an index where January = 100), the growth in cards since January, spend per card for HDFC Bank, SBI Card and ICICI Bank in April, and the January, April and October trend for HDFC Bank, SBI Card, ICICI Bank and Axis Bank.
 
 To view the dashboard offline, open `index.html` in any browser (double-click it). It's a single self-contained file, so no server is needed.
 
@@ -58,7 +64,8 @@ To view the dashboard offline, open `index.html` in any browser (double-click it
 | File | Contents |
 | --- | --- |
 | `data.csv` | Monthly cards outstanding and spend, Jan–Oct 2026, with source links |
-| `issuers_apr2026.csv` | HDFC Bank, SBI Card and ICICI Bank, April 2026 |
+| `issuers.csv` | HDFC Bank, SBI Card, ICICI Bank and Axis Bank: spend and cards, Jan, Apr and Oct 2026 |
+| `issuers_apr2026.csv` | HDFC Bank, SBI Card and ICICI Bank, April 2026, with year-on-year growth |
 | `analysis.py` | Spend per card, index and issuer comparison |
 | `index.html` | The dashboard (open in a browser) |
 
