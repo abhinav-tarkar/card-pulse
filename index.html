@@ -14,9 +14,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abhinav-tarkar.github.io/card-pulse/docs/og.jpg">
 <meta name="description" content="RBI credit card data, Jan–Oct 2026: card issuance outpaced card usage until the festive season. A 90-day activation product proposal.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
@@ -96,6 +93,12 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
 .callout{border-left:3px solid var(--signal); background:var(--signal-soft); padding:var(--s4) var(--s5); border-radius:0 8px 8px 0; max-width:72ch}
 .story{font-family:var(--f-mono); font-size:.88rem; background:var(--accent-soft); padding:var(--s3) var(--s4); border-radius:8px}
 @media (max-width:760px){ .grid2{grid-template-columns:1fr} }
+.drawer{margin-top:var(--s6);border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 24px}.drawer summary{cursor:pointer;padding:18px 0;font-size:1.35rem;font-weight:650}.drawer h3{margin:22px 0 10px}.drawer>p{margin:20px 0 22px}.drawer::details-content{opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s,content-visibility .25s allow-discrete}.drawer[open]::details-content{opacity:1;transform:none}@starting-style{.drawer[open]::details-content{opacity:0;transform:translateY(-8px)}}@media(prefers-reduced-motion:reduce){.drawer::details-content{transition:none}}
+.sum .b2f{margin-top:22px}
+.b2f{--f:var(--acc,#1f3fe0);display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);margin:0;padding:0;list-style:none}.b2f li{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;line-height:1.35}.b2f b{display:block;margin-bottom:3px;font:500 13px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--soft,#5d5c58)}.b2f .front{border-color:var(--f);background:var(--f);color:var(--on,#fff)}.b2f .front b{color:inherit}
+.b2f .to{position:relative;align-self:center;height:12px;padding:0;border:0;border-radius:0}.b2f .to::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:var(--f);transform-origin:0 0}.b2f .to::after{content:"";position:absolute;left:12px;top:1px;width:10px;height:10px;border-radius:50%;background:var(--f)}
+@media(max-width:620px){.b2f{grid-template-columns:minmax(0,1fr)}.b2f .to{height:24px;width:12px;margin-left:22px}.b2f .to::before{left:5px;right:auto;top:0;width:2px;height:24px}.b2f .to::after{left:1px;top:7px}}
+@media(prefers-reduced-motion:no-preference){.b2f.run li:not(.to){animation:fl-in .5s var(--t,0s) cubic-bezier(.2,.8,.2,1) backwards}.b2f.run .to::before{animation:fl-x .4s var(--t) ease-out backwards}.b2f.run .to::after{animation:fl-dot .55s var(--t) cubic-bezier(.3,1.5,.5,1) backwards}.b2f li:nth-child(2){--t:.35s}.b2f li:nth-child(3){--t:.6s}.b2f li:nth-child(4){--t:.95s}.b2f li:nth-child(5){--t:1.2s}@keyframes fl-in{from{opacity:0;transform:translateY(10px)}}@keyframes fl-x{from{transform:scale(0)}}@keyframes fl-dot{from{opacity:0;transform:scale(0)}}}
 </style>
 <style id="minimal-theme">
 /* Minimal paper & ink theme shared with the home page: overrides the tokens above.
@@ -123,13 +126,16 @@ body .answer{border-left-color:var(--ink); background:transparent}
 .rise{animation:none}
 a{text-underline-offset:3px}
 </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%23ff8a4c'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23000'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%231f3fe0'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23fff'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%231f3fe0'/%3E%3C/svg%3E">
+<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){return"light"}})()</script>
+<link rel="preload" href="https://abhinav-tarkar.github.io/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://abhinav-tarkar.github.io/assets/study.css">
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="https://abhinav-tarkar.github.io/">← Back to portfolio</a>
+  <div class="top"><a class="me" href="https://abhinav-tarkar.github.io/">Abhinav Tarkar</a><a href="https://abhinav-tarkar.github.io/#work">All projects</a><button type="button" class="theme" aria-pressed="false">Dark<span aria-hidden="true"><i></i></span></button></div>
   <header class="phead">
-    <div class="eyebrow">Project 01 · Activation · RBI card statistics, Jan–Oct 2026</div>
+    <div class="eyebrow">Activation · RBI card statistics, Jan–Oct 2026</div>
     <h1>Banks are issuing credit cards faster than people use them</h1>
     <p class="lede">India's credit card base kept growing through 2026, but from January to September spend per card did not keep pace. October's festive sales lifted it. This project sizes the gap with RBI data and proposes a first-90-days activation journey that a card issuer could ship.</p>
   </header>
@@ -151,6 +157,7 @@ a{text-underline-offset:3px}
 <dt>Trade-off</dt><dd>I ranked a quick first-spend nudge above a category offer that could change habits more but takes longer to build.</dd>
 <dt>What I'd change</dt><dd>My RICE scores use my own estimates. I'd run the 10 interviews before ranking anything.</dd>
 </dl>
+<ol class="b2f" aria-label="From back office to front spec"><li><b>Back office</b>A new card is issued, then sits unused</li><li class="to" aria-hidden="true"></li><li><b>What I found</b>Spend per card fell 5% from January to September</li><li class="to" aria-hidden="true"></li><li class="front"><b>Front spec</b>A first-spend nudge within 7 days of delivery</li></ol>
 </section>
   <p class="src" style="margin:1.5rem 0 1rem">Data as of <time id="as-of" datetime="2026-10-31">31 October 2026</time>. RBI publishes monthly card figures some weeks later, so newer months may exist.</p>
   <div class="grid2">
@@ -196,7 +203,7 @@ a{text-underline-offset:3px}
     <p class="story">As a new cardholder, I want to know what my card is good for in my first week, so that I use it for something I already buy.</p>
     <p class="story">As a new cardholder, I want a clear reminder before my first due date, so that I never pay a late fee by accident.</p>
 
-    <h2>How I'd prioritise it</h2>
+<details class="fold"><summary><h2>How I'd prioritise it</h2><small>RICE scores, 4 features</small></summary><div>
     <p>Illustrative RICE scores using my own assumptions for a mid-sized issuer adding about 150,000 cards a quarter. The method matters more than the numbers.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Feature</th><th style="text-align:right">Reach / qtr</th><th style="text-align:right">Impact</th><th style="text-align:right">Confidence</th><th style="text-align:right">Effort (wks)</th><th style="text-align:right">RICE</th></tr></thead>
@@ -207,22 +214,25 @@ a{text-underline-offset:3px}
         <tr><td>Small-ticket rail</td><td class="num">60,000</td><td class="num">2</td><td class="num">50%</td><td class="num">10</td><td class="num">6,000</td></tr>
       </tbody>
     </table></div>
+</div></details>
 
-    <h2>Success metrics</h2>
+  <h2>Success metrics</h2>
     <ul>
       <li><b>North star:</b> average spend per card in the first 90 days.</li>
       <li><b>Input metrics:</b> 30-day activation rate, transactions per active card, share of cards with three or more spends in month one.</li>
       <li><b>Guardrails:</b> 90-day delinquency rate, complaints per 10,000 new cards, reward cost per activated card.</li>
     </ul>
 
-    <h2>Risks</h2>
+<details class="fold"><summary><h2>Risks</h2><small>Three</small></summary><div>
     <ul>
       <li>Over-nudging annoys customers and can look like pushing debt. Cap messages and let customers opt out in one tap.</li>
       <li>Welcome rewards attract cashback hunters who churn. Tie the offer to three spends across separate days, not one large spend.</li>
       <li>Spend growth that comes with higher delinquency is not a win. The guardrails above are reviewed weekly with the credit risk team.</li>
     </ul>
+</div></details>
 
-    <h2 id="next">Trade-offs and next iteration</h2>
+  <details class="drawer" id="next">
+    <summary>Trade-offs and next</summary>
     <ul>
       <li><b>Cheapest first, not biggest.</b> The nudge needs about 3 weeks, against 8 for the category offer, but its ceiling is probably lower.</li>
       <li><b>Cashback on three spends, not one.</b> It costs more per card, but makes a one-off cashback grab less likely.</li>
@@ -235,8 +245,9 @@ a{text-underline-offset:3px}
       <li>Test the nudge against a group that doesn't get it, with late payments as the guardrail. The method is ready in <a href="https://abhinav-tarkar.github.io/projects/activation-lab/">Activation Lab</a>, on synthetic data.</li>
     </ol>
     <p><b>I'd stop if</b> spend goes up but so do late payments, or if interviews show that people avoid the card on purpose.</p>
+  </details>
 
-    <h2 id="discovery">Discovery plan</h2>
+<details class="fold"><summary><h2 id="discovery">Discovery plan</h2><small>Hypotheses, interview guide</small></summary><div>
     <p>The data shows the gap; it doesn't show why. Before building anything, I would talk to 10 people who got a credit card in the last 12 months and rarely use it.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>I believe</th><th>How I'll test it</th><th>What would change my mind</th></tr></thead>
@@ -258,11 +269,15 @@ a{text-underline-offset:3px}
       <li>If the bank sent you one message this week, what would actually be useful?</li>
     </ol>
     <p class="src">Research status: not yet run. Findings and quotes will be added here.</p>
+</div></details>
 
-    <h2>Method</h2>
+<details class="fold"><summary><h2>Method</h2><small>Sources and scripts</small></summary><div>
     <p>I compiled monthly cards outstanding and total spend for January–October 2026 from RBI's bank-wise card statistics as reported in the press, and calculated spend per card and a January-based index. The data and the script are in this folder (<span class="mono">data.csv</span>, <span class="mono">issuers.csv</span>, <span class="mono">issuers_apr2026.csv</span>, <span class="mono">analysis.py</span>), each row with its source link. The same numbers are queried in SQL in the <a href="https://abhinav-tarkar.github.io/sql/">data workbench</a>.</p>
+</div></details>
+
   </div>
 
+  <nav class="nextup" aria-label="More projects"><div><span>Next project</span><a href="https://abhinav-tarkar.github.io/projects/activation-lab/">Activation Lab</a></div><a href="https://abhinav-tarkar.github.io/#work">All projects</a></nav>
   <footer>
     <p>Built by Abhinav Kumar Tarkar as a portfolio project. Data: RBI bank-wise ATM/POS/card statistics as reported by Business Standard, Angel One, Outlook Money, Tribune, Moneycontrol and MediaNama; CareEdge Ratings via Business Standard. Files in this folder: <span class="mono">data.csv</span>, <span class="mono">analysis.py</span>.</p>
   </footer>
@@ -338,5 +353,8 @@ lineChart(document.getElementById("a"),{labels:m,series:[{values:cards,color:"--
 lineChart(document.getElementById("b"),{labels:m,series:[{values:ppc,color:"--signal"}],min:14000,max:20000,left:56,right:80,fmt:function(v){return "₹"+(v/1000)+"k";},endFmt:function(v){return "₹"+v.toLocaleString("en-IN");},label:"Spend per card in rupees"});
 
 </script>
+<script>(()=>{const o=()=>{const d=document.getElementById("next");if(location.hash==="#next"&&d)d.open=true};o();addEventListener("hashchange",o)})()</script>
+<script>(()=>{const f=document.querySelector(".b2f");if(!("IntersectionObserver"in window))return;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){f.classList.add("run");o.disconnect()}},{threshold:.4}).observe(f)})()</script>
+<script src="https://abhinav-tarkar.github.io/assets/study.js" defer></script>
 </body>
 </html>
