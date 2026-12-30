@@ -9,6 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}::view-transition-old(root),::view-transition-new(root){animation:none}}
+
 :root{color-scheme:light}
 /* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
 :root{
@@ -109,10 +114,11 @@ body .answer{border-left-color:var(--ink); background:transparent}
 .rise{animation:none}
 a{text-underline-offset:3px}
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%23ff8a4c'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23000'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%23fff'/%3E%3C/svg%3E">
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="../../index.html">← Back to portfolio</a>
+  <a class="back" href="https://abhinav-tarkar.github.io/">← Back to portfolio</a>
   <header class="phead">
     <div class="eyebrow">Project 01 · Activation · RBI card statistics, Jan–Oct 2026</div>
     <h1>Banks are issuing credit cards faster than people use them</h1>
@@ -120,6 +126,7 @@ a{text-underline-offset:3px}
   </header>
   <div class="kpis"><div class="kpi"><b>126.7 mn</b><span>cards outstanding, Oct 2026</span></div><div class="kpi"><b>+10.07 mn</b><span>cards added, Jan → Oct 2026</span></div><div class="kpi warn"><b>−5.0%</b><span>spend per card, Jan → Sep 2026</span></div><div class="kpi warn"><b>+3%</b><span>spend per card, Oct 2026 vs Oct 2025 (festive month)</span></div></div>
   
+  <p class="src" style="margin-bottom:1rem">Data as of <time id="as-of" datetime="2026-10-31">31 October 2026</time>. RBI publishes monthly card figures some weeks later, so newer months may exist.</p>
   <div class="grid2">
     <div class="panel"><h3>Cards outstanding</h3><p class="src">Millions, end of month</p><div id="a"></div></div>
     <div class="panel"><h3>Spend per card</h3><p class="src">₹ per card per month = monthly spend ÷ cards outstanding</p><div id="b"></div></div>
@@ -144,7 +151,7 @@ a{text-underline-offset:3px}
       </tbody>
     </table></div>
     <p class="src">Spend per card = monthly spend ÷ cards outstanding, from RBI bank-wise data as reported by Business Standard (Jan), Angel One (Apr) and LoansJagat (Oct). October card counts were reported in crore to two decimals, so those rows are accurate to about ±0.5%. Data: <span class="mono">issuers.csv</span>.</p>
-    <div class="callout"><b>Reading this carefully.</b> Card spend is seasonal. March carries year-end corporate and tax payments, and in 2026 part of the festive spending moved from September into October. That is why I compare the trend across months and the same month year on year, not one month against the next. Diwali also moved from October in 2025 to November in 2026, so the November data is needed to complete the festive picture. RBI usually publishes it in the last week of December; this page will be updated then.</div>
+    <div class="callout"><b>Reading this carefully.</b> Card spend is seasonal. March carries year-end corporate and tax payments, and in 2026 part of the festive spending moved from September into October. That is why I compare the trend across months and the same month year on year, not one month against the next. Diwali also moved from October in 2025 to November in 2026, so the November figures are needed to complete the festive picture. RBI publishes its bank-wise card statistics about a month in arrears — the October release came on 25 November 2026 — and November will be added here once it lands.</div>
 
     <h2>The user problem</h2>
     <p><b>Persona: Neha, 26, salaried, Pune.</b> She accepted a lifetime-free card through an app offer. She pays for groceries, auto rides and chai by scanning UPI QR codes from her debit account. The card stays in her wallet for the occasional online sale. She doesn't know her reward rate and worries about missing a due date.</p>
@@ -213,7 +220,7 @@ a{text-underline-offset:3px}
     <p class="src">Research status: not yet run. Findings and quotes will be added here.</p>
 
     <h2>Method</h2>
-    <p>I compiled monthly cards outstanding and total spend for January–October 2026 from RBI's bank-wise card statistics as reported in the press, and calculated spend per card and a January-based index. The data and the script are in this folder (<span class="mono">data.csv</span>, <span class="mono">issuers.csv</span>, <span class="mono">issuers_apr2026.csv</span>, <span class="mono">analysis.py</span>), each row with its source link. The same numbers are queried in SQL in the <a href="../../sql/index.html">data workbench</a>.</p>
+    <p>I compiled monthly cards outstanding and total spend for January–October 2026 from RBI's bank-wise card statistics as reported in the press, and calculated spend per card and a January-based index. The data and the script are in this folder (<span class="mono">data.csv</span>, <span class="mono">issuers.csv</span>, <span class="mono">issuers_apr2026.csv</span>, <span class="mono">analysis.py</span>), each row with its source link. The same numbers are queried in SQL in the <a href="https://abhinav-tarkar.github.io/sql/">data workbench</a>.</p>
   </div>
 
   <footer>
