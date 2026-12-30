@@ -1,0 +1,62 @@
+name: Data sync
+
+# The CSV files here are copies of github.com/abhinav-tarkar/india-payments-data. Change the numbers there.
+# On a change: fails if a copy was edited by hand. Every Monday, or on demand: opens a pull request if the source has moved on.
+# Free: public repository, one standard Linux runner, under a minute.
+on:
+  push:
+    branches: [main]
+    paths: ["**.csv", ".github/workflows/data-sync.yml"]
+  pull_request:
+    paths: ["**.csv", ".github/workflows/data-sync.yml"]
+  schedule:
+    - cron: "5 2 * * 1" # Mondays, early morning in India
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-sync-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - name: Copies match the source
+        run: |
+          git clone -q --depth 1 https://github.com/abhinav-tarkar/india-payments-data "$RUNNER_TEMP/source"
+          python3 "$RUNNER_TEMP/source/scripts/sync.py" card-pulse . --check
+
+  update:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Copy the latest data
+        id: copy
+        run: |
+          git clone -q --depth 1 https://github.com/abhinav-tarkar/india-payments-data "$RUNNER_TEMP/source"
+          python3 "$RUNNER_TEMP/source/scripts/validate.py"
+          python3 "$RUNNER_TEMP/source/scripts/sync.py" card-pulse . | tee "$RUNNER_TEMP/changes.txt"
+          git diff --quiet && echo "changed=no" >> "$GITHUB_OUTPUT" || echo "changed=yes" >> "$GITHUB_OUTPUT"
+      - name: Open a pull request
+        if: steps.copy.outputs.changed == 'yes'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          { echo "New numbers from [india-payments-data](https://github.com/abhinav-tarkar/india-payments-data)."; echo; echo '```diff'; cat "$RUNNER_TEMP/changes.txt"; echo '```'; echo; echo "Result of this project's own scripts with the new data. Anything marked FAIL, such as chart values typed into the page, still needs an edit:"; echo; echo '```text'; for f in validate.py analysis.py; do python3 $f 2>&1 | tail -n 25 || true; done; echo '```'; } > "$RUNNER_TEMP/body.md"
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+          git checkout -q -B data-sync
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qam "Update data from india-payments-data"
+          git push -qf origin data-sync
+          [ -n "$(gh pr list --head data-sync --json number --jq '.[].number')" ] && { gh pr edit data-sync --body-file "$RUNNER_TEMP/body.md"; exit 0; }
+          gh pr create --head data-sync --title "Update data from india-payments-data" --body-file "$RUNNER_TEMP/body.md" || { echo "::error::The branch data-sync is ready, but this repository does not let Actions open pull requests. Open it by hand, or allow it in Settings, Actions, General, Workflow permissions."; exit 1; }

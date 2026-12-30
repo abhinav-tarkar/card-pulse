@@ -59,6 +59,8 @@ To view the dashboard offline, open `index.html` in any browser (double-click it
 
 **3. Reuse the data.** The CSV files open in Excel or Google Sheets and load with one line of pandas. Every row has a `source_url`, so you can check any number against the original release. For the same data across all projects, see [India Payments Data](https://github.com/abhinav-tarkar/india-payments-data).
 
+> **The CSV files here are copies.** They come from [india-payments-data](https://github.com/abhinav-tarkar/india-payments-data), the one place to change a number. A check fails if a copy is edited by hand, and every Monday a pull request brings in new rows.
+
 ## Data dates and checks
 
 Data as of **31 October 2026**. Each row has an `as_of` date: the last day of the period it describes, not the day it was published.
