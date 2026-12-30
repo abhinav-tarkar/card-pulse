@@ -1,0 +1,28 @@
+name: CI
+
+# Free by design: one standard Linux runner, a hard time limit, and it runs only when the data, code or page changes.
+on:
+  push:
+    branches: [main]
+    paths: ["**.csv", "**.py", "**.html", ".github/workflows/ci.yml"]
+  pull_request:
+    paths: ["**.csv", "**.py", "**.html", ".github/workflows/ci.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - run: python validate.py
+      - run: python analysis.py
