@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Card Pulse</title>
+<title>Card Pulse: India's credit cards in 2026</title>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Card Pulse">
 <meta property="og:description" content="RBI credit card data, Jan–Oct 2026: card issuance outpaced card usage until the festive season. A 90-day activation product proposal.">
@@ -14,159 +14,95 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abhinav-tarkar.github.io/card-pulse/docs/og.jpg">
 <meta name="description" content="RBI credit card data, Jan–Oct 2026: card issuance outpaced card usage until the festive season. A 90-day activation product proposal.">
+<link rel="canonical" href="https://abhinav-tarkar.github.io/card-pulse/">
+<meta name="theme-color" content="#e4ebe8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e2622" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Banks are issuing credit cards faster than people use them", "author": {"@type": "Person", "name": "Abhinav Kumar Tarkar", "url": "https://abhinav-tarkar.github.io/"}, "image": "https://abhinav-tarkar.github.io/card-pulse/docs/og.jpg", "mainEntityOfPage": "https://abhinav-tarkar.github.io/card-pulse/", "isBasedOn": "https://github.com/abhinav-tarkar/india-payments-data"}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e2622'/%3E%3Cpath d='M6 40h12l7-20 10 30 8-18h15' fill='none' stroke='%23e6b655' stroke-width='6'/%3E%3C/svg%3E">
+<script>try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}::view-transition-old(root),::view-transition-new(root){animation:none}}
-
-:root{color-scheme:light}
-/* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
-:root{
-  --bg:#f3f5f9; --surface:#ffffff; --ink:#111a2e; --muted:#566079; --line:#d9deea;
-  --accent:#2747d0; --accent-soft:#e3e8fb; --signal:#c77700; --signal-soft:#fbefd9; --good:#13795b;
-  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem;
-  --radius:10px;
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
-  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark } }
-:root[data-theme="dark"]{
-  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
-  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark }
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6; margin:0;
-  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
-.wrap{max-width:1040px; margin:0 auto}
-h1,h2,h3{font-family:var(--f-display); line-height:1.12; text-wrap:balance; margin:0; letter-spacing:-.015em}
-h1{font-size:clamp(2.2rem, 5.5vw, 3.6rem); font-weight:700}
-h2{font-size:clamp(1.6rem, 3.4vw, 2.2rem); font-weight:650}
-h3{font-size:1.25rem; font-weight:650}
-p{margin:0; max-width:65ch}
-a{color:var(--accent); text-underline-offset:3px}
-a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
-.eyebrow{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
-.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
-.muted{color:var(--muted)}
-section{padding-block:var(--s8) 0}
-.sec-head{display:grid; gap:var(--s3); margin-bottom:var(--s6)}
-.chip{display:inline-flex; align-items:center; gap:.35em; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.04em;
-  padding:.2rem .55rem; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--surface); white-space:nowrap}
-.chip.work{border-color:transparent; background:var(--accent-soft); color:var(--accent)}
-.chip.learn{border-color:transparent; background:var(--signal-soft); color:var(--signal)}
-.btn{display:inline-flex; align-items:center; gap:.4rem; font:600 .92rem var(--f-body); padding:.6rem 1rem; border-radius:8px;
-  border:1px solid var(--accent); background:var(--accent); color:var(--bg); text-decoration:none; cursor:pointer}
-.btn.ghost{background:transparent; color:var(--accent)}
-.btn:hover{filter:brightness(1.08)}
-.chart{width:100%; height:auto; display:block}
-.chart text{fill:var(--muted); font-family:var(--f-mono); font-size:11px}
-.chart .grid{stroke:var(--line); stroke-width:1}
-.src{font-size:.8rem; color:var(--muted)}
-footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(--line); color:var(--muted); font-size:.85rem}
-@media (prefers-reduced-motion: no-preference){ .rise{animation:rise .6s ease-out both} @keyframes rise{from{transform:translateY(8px)}to{transform:none}} }
-
-:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
-.back{display:inline-block; padding-block:var(--s5); color:var(--muted); text-decoration:none; font-size:.92rem}
-.back:hover{color:var(--ink)}
-.phead{display:grid; gap:var(--s4); padding-block:var(--s4) var(--s6); border-bottom:1px solid var(--line)}
-.phead .lede{font-size:1.12rem; color:var(--muted)}
-.kpis{display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:var(--s5); padding-block:var(--s6)}
-.kpi{display:grid; gap:var(--s1); align-content:start}
-.kpi b{font-family:var(--f-mono); font-size:1.7rem; font-weight:600; color:var(--accent); line-height:1.1; font-variant-numeric:tabular-nums}
-.kpi.warn b{color:var(--signal)}
-.kpi span{font-size:.86rem; color:var(--muted)}
-.panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:var(--s5); display:grid; gap:var(--s3); min-width:0}
-.grid2{display:grid; grid-template-columns:1fr 1fr; gap:var(--s5)}
-.prose{display:grid; gap:var(--s4)}
-.prose h2{margin-top:var(--s7)}
-.prose ul, .prose ol{margin:0; padding-left:1.2rem; display:grid; gap:var(--s2); max-width:68ch}
-.tablewrap{overflow-x:auto}
-table{border-collapse:collapse; width:100%; font-size:.92rem; min-width:520px}
-th, td{text-align:left; padding:.6rem .7rem; border-bottom:1px solid var(--line); vertical-align:top}
-th{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
-td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
-.callout{border-left:3px solid var(--signal); background:var(--signal-soft); padding:var(--s4) var(--s5); border-radius:0 8px 8px 0; max-width:72ch}
-.story{font-family:var(--f-mono); font-size:.88rem; background:var(--accent-soft); padding:var(--s3) var(--s4); border-radius:8px}
-@media (max-width:760px){ .grid2{grid-template-columns:1fr} }
-.drawer{margin-top:var(--s6);border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 24px}.drawer summary{cursor:pointer;padding:18px 0;font-size:1.35rem;font-weight:650}.drawer h3{margin:22px 0 10px}.drawer>p{margin:20px 0 22px}.drawer::details-content{opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s,content-visibility .25s allow-discrete}.drawer[open]::details-content{opacity:1;transform:none}@starting-style{.drawer[open]::details-content{opacity:0;transform:translateY(-8px)}}@media(prefers-reduced-motion:reduce){.drawer::details-content{transition:none}}
-.sum .b2f{margin-top:22px}
-.b2f{--f:var(--acc,#1f3fe0);display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);margin:0;padding:0;list-style:none}.b2f li{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;line-height:1.35}.b2f b{display:block;margin-bottom:3px;font:500 13px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--soft,#5d5c58)}.b2f .front{border-color:var(--f);background:var(--f);color:var(--on,#fff)}.b2f .front b{color:inherit}
-.b2f .to{position:relative;align-self:center;height:12px;padding:0;border:0;border-radius:0}.b2f .to::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:var(--f);transform-origin:0 0}.b2f .to::after{content:"";position:absolute;left:12px;top:1px;width:10px;height:10px;border-radius:50%;background:var(--f)}
-@media(max-width:620px){.b2f{grid-template-columns:minmax(0,1fr)}.b2f .to{height:24px;width:12px;margin-left:22px}.b2f .to::before{left:5px;right:auto;top:0;width:2px;height:24px}.b2f .to::after{left:1px;top:7px}}
-@media(prefers-reduced-motion:no-preference){.b2f.run li:not(.to){animation:fl-in .5s var(--t,0s) cubic-bezier(.2,.8,.2,1) backwards}.b2f.run .to::before{animation:fl-x .4s var(--t) ease-out backwards}.b2f.run .to::after{animation:fl-dot .55s var(--t) cubic-bezier(.3,1.5,.5,1) backwards}.b2f li:nth-child(2){--t:.35s}.b2f li:nth-child(3){--t:.6s}.b2f li:nth-child(4){--t:.95s}.b2f li:nth-child(5){--t:1.2s}@keyframes fl-in{from{opacity:0;transform:translateY(10px)}}@keyframes fl-x{from{transform:scale(0)}}@keyframes fl-dot{from{opacity:0;transform:scale(0)}}}
+@font-face {font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/instrument-sans-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2DD, U+300-304, U+306-308, U+30A-30C, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3;}
+@font-face {font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B0, U+B4, U+B6-B8, U+BA-BB, U+BF-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2191, U+2193, U+2212;}
+@font-face {font-family:'Chivo Mono';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/chivo-mono-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+191-192, U+197, U+19D, U+1A0-1A1, U+1AF-1B0, U+1C4-1DC, U+1E4-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+244, U+259, U+268, U+26A, U+272, U+289, U+2B9-2BA, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328, U+1E24-1E25, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113;}
+@font-face {font-family:'Chivo Mono';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/chivo-mono-latin-wght-normal.woff2) format("woff2");unicode-range:U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215, U+FEFF;}
+:root{color-scheme:light;--desk:#e4ebe8;--panel:#f6faf8;--ink:#10302a;--soft:#48635c;--line:#b4c5be;--teal:#0a6657;--brass:#855500;--coral:#a93325;--cell:#d3dfda;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--desk:#0e2622;--panel:#14332d;--ink:#e4efe9;--soft:#9dbab0;--line:#2f524a;--teal:#74d3c0;--brass:#e6b655;--coral:#f59a84;--cell:#1d443c;--on:#0e2622}}
+:root[data-theme=dark]{color-scheme:dark;--desk:#0e2622;--panel:#14332d;--ink:#e4efe9;--soft:#9dbab0;--line:#2f524a;--teal:#74d3c0;--brass:#e6b655;--coral:#f59a84;--cell:#1d443c;--on:#0e2622}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;padding-inline:max(18px,env(safe-area-inset-left))}
+.page{max-width:1180px;margin:0 auto}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+h1,h2,h3,p,ul,ol,dl{margin:0}
+h1{font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.04;font-weight:600;letter-spacing:-.03em;max-width:17ch;text-wrap:balance}
+h2{font-size:1.45rem;line-height:1.2;font-weight:600;letter-spacing:-.015em}h3{font-size:1.1rem;font-weight:600}
+.n,.num,.mono{font-family:"Chivo Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;border-bottom:1px solid var(--line);font-size:15px}.bar>*{min-height:48px;display:inline-flex;align-items:center}.bar a{color:inherit;text-decoration:none}.bar a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}.theme{margin-left:auto;padding:0 2px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding:44px 0 28px}.lead p{color:var(--soft);max-width:52ch}
+/* the desk: a chart whose ten columns sit exactly on the ten columns of its table */
+.desk{--c:10;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--ink)}
+.read{display:grid;grid-template-columns:auto 1fr;gap:4px 28px;align-items:end;padding:16px 20px;border-bottom:1px solid var(--line)}
+.read .n{font-size:clamp(1.9rem,5vw,3rem);line-height:1;font-weight:500;letter-spacing:-.04em}.read p{color:var(--soft);max-width:none}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}.tabs button{min-height:48px;padding:0 20px;border-right:1px solid var(--line);color:var(--soft)}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.grid{position:relative;display:grid;grid-template-columns:148px repeat(var(--c),minmax(0,1fr))}
+.plot{grid-column:2/-1;grid-row:1;height:250px;position:relative;z-index:1;pointer-events:none}.plot svg{display:block;width:100%;height:100%;overflow:visible}
+.plot path{fill:none;stroke:var(--teal);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}.plot[data-view=ppc] path{stroke:var(--brass)}
+.ax{grid-column:1;grid-row:1;padding:14px 0 14px 20px;display:flex;flex-direction:column;justify-content:space-between;color:var(--soft);font-size:14px}
+.pick{position:relative;z-index:0;grid-area:1/calc(var(--i) + 2)/6/auto;padding:0;border-left:1px solid var(--line);transition:background-color .15s}.pick:hover{background:color-mix(in srgb,var(--cell) 45%,transparent)}.pick[aria-pressed=true]{background:var(--cell)}
+.dot{position:absolute;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:var(--panel);border:3px solid var(--teal);transition:transform .35s cubic-bezier(.2,.8,.2,1);left:0;top:0}.plot[data-view=ppc] .dot{border-color:var(--brass)}
+.lab,.cell{z-index:1;pointer-events:none;border-top:1px solid var(--line);padding:9px 8px;font-size:14px;text-align:right}.lab,.cell{grid-row:var(--r)}.cell{grid-column:calc(var(--i) + 2)}.lab{grid-column:1;text-align:left;padding-left:20px;color:var(--soft)}.cell.on{font-weight:700}.cell.dn{color:var(--coral)}
+.slide{display:none;padding:10px 20px 18px}.slide input{width:100%;height:36px;accent-color:var(--teal)}
+.asof{color:var(--soft);font-size:15px;padding:12px 0 0;max-width:none}
+/* sections: heading in the margin, content beside it */
+.row{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:12px 48px;padding:34px 0;border-top:1px solid var(--line);margin-top:34px}.row+.row,.row+details{margin-top:0}.row>div{display:grid;gap:16px;min-width:0}.row p,.row li{max-width:70ch}
+.row ul,.row ol,details ul,details ol{padding-left:1.1em;display:grid;gap:9px}
+dl.min{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:10px 20px}dl.min dt{font-weight:600}dl.min dd{margin:0;max-width:66ch}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:15.5px}th,td{padding:9px 12px 9px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--soft);font-size:14.5px;border-bottom:2px solid var(--ink)}td.num{text-align:right;white-space:nowrap;font-size:14.5px}
+.src{font-size:15px;color:var(--soft)}.callout{background:var(--panel);border:1px solid var(--line);padding:16px 18px}.story{padding-left:18px;border-left:4px solid var(--brass);font-size:1.08rem}
+/* four banks */
+.banks{display:grid;grid-template-columns:minmax(0,1fr) 220px;background:var(--panel);border:1px solid var(--line)}.banks svg{display:block;width:100%;height:auto;padding:12px 0 6px}
+.banks path{fill:none;stroke-width:3;stroke:var(--s);stroke-dasharray:1;stroke-dashoffset:0;transition:opacity .2s}.banks .run path{animation:draw 1.1s cubic-bezier(.4,0,.2,1) backwards}.banks g.off{opacity:.16}.banks g{transition:opacity .2s}
+.banks text{font:500 13px "Chivo Mono",monospace;fill:var(--ink)}.banks .m{fill:var(--soft)}.banks line{stroke:var(--line)}
+.keys{border-left:1px solid var(--line);display:grid}.keys button{display:grid;grid-template-columns:14px 1fr;gap:0 10px;align-content:center;text-align:left;padding:8px 16px;min-height:52px;border-bottom:1px solid var(--line)}.keys button:last-child{border:0}.keys i{width:14px;height:4px;background:var(--s);align-self:center}.keys small{grid-column:2;color:var(--soft);font-size:14px}.keys [aria-pressed=true]{background:var(--cell)}
+@keyframes draw{from{stroke-dashoffset:1}}
+/* ninety days */
+.days{background:var(--panel);border:1px solid var(--line);padding:20px 20px 18px}.track{position:relative;height:62px;margin:0 16px}.track::before{content:"";position:absolute;inset:18px 0 auto;height:4px;background:linear-gradient(90deg,var(--teal) calc(var(--at)*1%),var(--cell) 0)}
+.track button{position:absolute;left:calc(var(--d)/90*100%);top:0;width:44px;height:60px;margin-left:-22px;padding:0;color:var(--soft);font:500 14px "Chivo Mono",monospace;display:grid;justify-items:center;align-content:start;gap:8px;padding-top:9px}.track button::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--panel);border:4px solid var(--teal);transition:transform .2s}.track button:hover::before{transform:scale(1.18)}.track button[aria-pressed=true]{color:var(--ink);font-weight:700}.track button[aria-pressed=true]::before{background:var(--teal)}
+.day{border-top:1px solid var(--line);margin-top:10px;padding-top:14px;display:grid;gap:4px;min-height:7.6em}.day p{max-width:72ch}.day .src{margin-top:2px}
+details{border-top:1px solid var(--line)}details>summary{cursor:pointer;display:grid;grid-template-columns:minmax(0,240px) 1fr 24px;gap:4px 48px;align-items:baseline;padding:20px 0;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";grid-column:3;grid-row:1;font:400 24px/1 "Chivo Mono",monospace;color:var(--teal);justify-self:end}details[open]>summary::after{content:"−"}summary small{font-size:15.5px;color:var(--soft);grid-column:2;grid-row:1}details>div,details.drawer>*:not(summary){margin-left:288px}details>div{display:grid;gap:14px;padding-bottom:30px;min-width:0}details.drawer>*:not(summary){margin-bottom:14px}details.drawer{padding-bottom:8px}details p,details li{max-width:70ch}
+.next{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;border-top:4px solid var(--ink);margin-top:20px;padding:20px 0}.next a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}footer{color:var(--soft);font-size:15px;padding:0 0 48px}footer p{max-width:80ch}
+@media(max-width:820px){.lead{grid-template-columns:1fr;padding-top:30px}.row,details>summary{grid-template-columns:minmax(0,1fr)}.row{gap:14px;padding:28px 0;margin-top:28px}details>summary{grid-template-columns:1fr 24px}summary::after{grid-column:2}summary small{grid-column:1;grid-row:2}details>div,details.drawer>*:not(summary){margin-left:0}
+.grid{grid-template-columns:repeat(var(--c),minmax(0,1fr))}.plot{grid-column:1/-1;height:190px;margin:0}.ax{display:none}.lab,.cell{display:none}.pick{grid-area:1/calc(var(--i) + 1)/3/auto}.pick:first-of-type{border-left:0}.banks text{font-size:20px}.bar{gap:0 18px}.cell.mth{display:block;grid-column:calc(var(--i) + 1);padding:8px 0;text-align:center;font-size:13px}.slide{display:block}.read{grid-template-columns:1fr;padding:14px 16px;min-height:142px;align-content:start}.tabs button{flex:1 1 auto;padding:0 10px;font-size:15.5px}
+.banks{grid-template-columns:1fr}.keys{border-left:0;border-top:1px solid var(--line);grid-template-columns:1fr 1fr}.keys button:nth-child(odd){border-right:1px solid var(--line)}dl.min{grid-template-columns:1fr;gap:2px}dl.min dd{margin-bottom:10px}.day{min-height:12em}.track{margin:0 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#000;font-size:11pt;padding:0}.bar a+a,.theme,.tabs,.slide,.next,.keys{display:none}details>*{display:block!important}details::details-content{content-visibility:visible!important;display:block!important}summary::after{content:""}.row,.desk,.banks,tr,.days{break-inside:avoid}.pick{background:none!important}a{color:inherit}}
 </style>
-<style id="minimal-theme">
-/* Minimal paper & ink theme shared with the home page: overrides the tokens above.
-   Same fonts, quiet lowercase labels, no entrance animation. */
-:root{--bg:#fdfdfc; --surface:#ffffff; --ink:#1a1a19; --muted:#6f6e69; --line:#e8e6e0; --accent:#2b4acb; --accent-soft:#eef0fb;
-  --signal:#a95f00; --signal-soft:#f6eee1; --good:#1f7a45; --radius:8px; --subtle:#f4f3ef;
-  --f-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c} }
-:root[data-theme="dark"]{--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c}
-body{-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-weight:600; letter-spacing:-.02em}
-.eyebrow{text-transform:lowercase; letter-spacing:0; font-family:var(--f-body); font-weight:400; color:var(--muted)}
-table th{text-transform:lowercase; letter-spacing:0}
-/* ink instead of bright blue for text, numbers and buttons (blue stays in the charts) */
-body a{color:inherit; text-decoration-color:var(--line)}
-body a:hover{text-decoration-color:currentColor}
-body .kpi b{color:var(--ink); font-weight:500}
-body .btn{background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:500}
-body .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
-body .btn:hover{filter:none}
-body .btn.ghost:hover{border-color:var(--ink)}
-body .chip.work{background:var(--subtle); color:var(--ink)}
-body .answer{border-left-color:var(--ink); background:transparent}
-.rise{animation:none}
-a{text-underline-offset:3px}
-</style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%231f3fe0'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23fff'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%231f3fe0'/%3E%3C/svg%3E">
-<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){return"light"}})()</script>
-<link rel="preload" href="https://abhinav-tarkar.github.io/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://abhinav-tarkar.github.io/assets/study.css">
 </head>
 <body>
-<div class="wrap">
-  <div class="top"><a class="me" href="https://abhinav-tarkar.github.io/">Abhinav Tarkar</a><a href="https://abhinav-tarkar.github.io/#work">All projects</a><button type="button" class="theme" aria-pressed="false">Dark<span aria-hidden="true"><i></i></span></button></div>
-  <header class="phead">
-    <div class="eyebrow">Activation · RBI card statistics, Jan–Oct 2026</div>
-    <h1>Banks are issuing credit cards faster than people use them</h1>
-    <p class="lede">India's credit card base kept growing through 2026, but from January to September spend per card did not keep pace. October's festive sales lifted it. This project sizes the gap with RBI data and proposes a first-90-days activation journey that a card issuer could ship.</p>
-  </header>
-  <div class="kpis"><div class="kpi"><b>126.7 mn</b><span>cards outstanding, Oct 2026</span></div><div class="kpi"><b>+10.07 mn</b><span>cards added, Jan → Oct 2026</span></div><div class="kpi warn"><b>−5.0%</b><span>spend per card, Jan → Sep 2026</span></div><div class="kpi warn"><b>+3%</b><span>spend per card, Oct 2026 vs Oct 2025 (festive month)</span></div></div>
-  
-<style>
-.sum{display:grid;gap:var(--s3);margin-top:var(--s5);padding:var(--s5);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);scroll-margin-top:16px}
-.sum h2{margin:0;font-size:1.35rem}
-.sum dl{margin:0;display:grid;grid-template-columns:minmax(9rem,auto) minmax(0,1fr);gap:var(--s2) var(--s5)}
-.sum dt{font-weight:600}.sum dd{margin:0;max-width:68ch}
-@media (max-width:640px){.sum dl{grid-template-columns:minmax(0,1fr);gap:0}.sum dd{margin-bottom:var(--s3)}}
-</style>
-<section class="sum" id="summary" aria-label="One-minute summary">
-<h2>In one minute</h2>
-<dl>
+<div class="page">
+<nav class="bar" aria-label="Site"><a href="https://abhinav-tarkar.github.io/"><b>Abhinav Tarkar</b></a><a href="https://abhinav-tarkar.github.io/#work">All projects</a><a href="https://github.com/abhinav-tarkar/card-pulse">Code</a><button type="button" class="theme">Dark</button></nav>
+<main>
+<header class="lead">
+<h1>Banks are issuing credit cards faster than people use them</h1>
+<p>India's credit card base kept growing through 2026, but from January to September spend per card did not keep pace. October's festive sales lifted it. This project sizes the gap with RBI data and proposes a first-90-days activation journey that a card issuer could ship.</p>
+</header>
+<section class="desk" aria-label="India's credit cards by month, 2026">
+<div class="tabs" role="group" aria-label="What to show"><button type="button" data-v="ppc" aria-pressed="true">Spend per card</button><button type="button" data-v="cards" aria-pressed="false">Cards in force</button><button type="button" data-v="spend" aria-pressed="false">Total spend</button></div>
+<div class="read" aria-live="polite"><span class="n" id="big">₹16,281</span><p id="say">spent per card in September. −5.0% against January.</p></div>
+<div class="grid"><div class="ax n" aria-hidden="true"><span id="hi">₹20k</span><span id="lo">₹14k</span></div><div class="plot" data-view="ppc" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path/></svg><span class="dot"></span></div><button type="button" class="pick" data-i="0" style="--i:0" aria-pressed="false" aria-label="Jan 2026: 116.65 million cards, ₹17,145 per card"></button><button type="button" class="pick" data-i="1" style="--i:1" aria-pressed="false" aria-label="Feb 2026: 117.70 million cards, ₹15,038 per card"></button><button type="button" class="pick" data-i="2" style="--i:2" aria-pressed="false" aria-label="Mar 2026: 118.63 million cards, ₹18,461 per card"></button><button type="button" class="pick" data-i="3" style="--i:3" aria-pressed="false" aria-label="Apr 2026: 119.44 million cards, ₹16,494 per card"></button><button type="button" class="pick" data-i="4" style="--i:4" aria-pressed="false" aria-label="May 2026: 120.50 million cards, ₹16,763 per card"></button><button type="button" class="pick" data-i="5" style="--i:5" aria-pressed="false" aria-label="Jun 2026: 121.60 million cards, ₹16,530 per card"></button><button type="button" class="pick" data-i="6" style="--i:6" aria-pressed="false" aria-label="Jul 2026: 122.86 million cards, ₹16,930 per card"></button><button type="button" class="pick" data-i="7" style="--i:7" aria-pressed="false" aria-label="Aug 2026: 124.05 million cards, ₹16,284 per card"></button><button type="button" class="pick" data-i="8" style="--i:8" aria-pressed="false" aria-label="Sep 2026: 125.30 million cards, ₹16,281 per card"></button><button type="button" class="pick" data-i="9" style="--i:9" aria-pressed="false" aria-label="Oct 2026: 126.72 million cards, ₹19,334 per card"></button><span class="lab" style="--r:2" aria-hidden="true">2026</span><span class="cell n mth " data-i="0" style="--i:0;--r:2" aria-hidden="true">Jan</span><span class="cell n mth " data-i="1" style="--i:1;--r:2" aria-hidden="true">Feb</span><span class="cell n mth " data-i="2" style="--i:2;--r:2" aria-hidden="true">Mar</span><span class="cell n mth " data-i="3" style="--i:3;--r:2" aria-hidden="true">Apr</span><span class="cell n mth " data-i="4" style="--i:4;--r:2" aria-hidden="true">May</span><span class="cell n mth " data-i="5" style="--i:5;--r:2" aria-hidden="true">Jun</span><span class="cell n mth " data-i="6" style="--i:6;--r:2" aria-hidden="true">Jul</span><span class="cell n mth " data-i="7" style="--i:7;--r:2" aria-hidden="true">Aug</span><span class="cell n mth " data-i="8" style="--i:8;--r:2" aria-hidden="true">Sep</span><span class="cell n mth " data-i="9" style="--i:9;--r:2" aria-hidden="true">Oct</span><span class="lab" style="--r:3" aria-hidden="true">Cards, millions</span><span class="cell n  " data-i="0" style="--i:0;--r:3" aria-hidden="true">116.7</span><span class="cell n  " data-i="1" style="--i:1;--r:3" aria-hidden="true">117.7</span><span class="cell n  " data-i="2" style="--i:2;--r:3" aria-hidden="true">118.6</span><span class="cell n  " data-i="3" style="--i:3;--r:3" aria-hidden="true">119.4</span><span class="cell n  " data-i="4" style="--i:4;--r:3" aria-hidden="true">120.5</span><span class="cell n  " data-i="5" style="--i:5;--r:3" aria-hidden="true">121.6</span><span class="cell n  " data-i="6" style="--i:6;--r:3" aria-hidden="true">122.9</span><span class="cell n  " data-i="7" style="--i:7;--r:3" aria-hidden="true">124.0</span><span class="cell n  " data-i="8" style="--i:8;--r:3" aria-hidden="true">125.3</span><span class="cell n  " data-i="9" style="--i:9;--r:3" aria-hidden="true">126.7</span><span class="lab" style="--r:4" aria-hidden="true">Spend per card</span><span class="cell n  " data-i="0" style="--i:0;--r:4" aria-hidden="true">₹17,145</span><span class="cell n  " data-i="1" style="--i:1;--r:4" aria-hidden="true">₹15,038</span><span class="cell n  " data-i="2" style="--i:2;--r:4" aria-hidden="true">₹18,461</span><span class="cell n  " data-i="3" style="--i:3;--r:4" aria-hidden="true">₹16,494</span><span class="cell n  " data-i="4" style="--i:4;--r:4" aria-hidden="true">₹16,763</span><span class="cell n  " data-i="5" style="--i:5;--r:4" aria-hidden="true">₹16,530</span><span class="cell n  " data-i="6" style="--i:6;--r:4" aria-hidden="true">₹16,930</span><span class="cell n  " data-i="7" style="--i:7;--r:4" aria-hidden="true">₹16,284</span><span class="cell n  " data-i="8" style="--i:8;--r:4" aria-hidden="true">₹16,281</span><span class="cell n  " data-i="9" style="--i:9;--r:4" aria-hidden="true">₹19,334</span><span class="lab" style="--r:5" aria-hidden="true">Against January</span><span class="cell n  " data-i="0" style="--i:0;--r:5" aria-hidden="true"></span><span class="cell n  dn" data-i="1" style="--i:1;--r:5" aria-hidden="true">−12.3%</span><span class="cell n  " data-i="2" style="--i:2;--r:5" aria-hidden="true">+7.7%</span><span class="cell n  dn" data-i="3" style="--i:3;--r:5" aria-hidden="true">−3.8%</span><span class="cell n  dn" data-i="4" style="--i:4;--r:5" aria-hidden="true">−2.2%</span><span class="cell n  dn" data-i="5" style="--i:5;--r:5" aria-hidden="true">−3.6%</span><span class="cell n  dn" data-i="6" style="--i:6;--r:5" aria-hidden="true">−1.3%</span><span class="cell n  dn" data-i="7" style="--i:7;--r:5" aria-hidden="true">−5.0%</span><span class="cell n  dn" data-i="8" style="--i:8;--r:5" aria-hidden="true">−5.0%</span><span class="cell n  " data-i="9" style="--i:9;--r:5" aria-hidden="true">+12.8%</span></div>
+<label class="slide">Month<input type="range" min="0" max="9" value="8"></label>
+</section>
+<p class="asof">Data as of <time id="as-of" datetime="2026-10-31">31 October 2026</time>. RBI publishes monthly card figures some weeks later, so newer months may exist.</p>
+<section class="row" id="summary"><h2>In one minute</h2><div><dl class="min">
 <dt>Problem</dt><dd>From January to September 2026, India added 8.65 million credit cards while monthly spend per card fell 5%.</dd>
 <dt>Constraint</dt><dd>Public data shows totals for each issuer. It can't show who starts using a card, or why the rest don't.</dd>
 <dt>Insight</dt><dd>October's rebound was only about 3% above October 2025. Taking September and October together, spend per card was still about 6% lower than a year earlier.</dd>
 <dt>Trade-off</dt><dd>I ranked a quick first-spend nudge above a category offer that could change habits more but takes longer to build.</dd>
 <dt>What I'd change</dt><dd>My RICE scores use my own estimates. I'd run the 10 interviews before ranking anything.</dd>
-</dl>
-<ol class="b2f" aria-label="From back office to front spec"><li><b>Back office</b>A new card is issued, then sits unused</li><li class="to" aria-hidden="true"></li><li><b>What I found</b>Spend per card fell 5% from January to September</li><li class="to" aria-hidden="true"></li><li class="front"><b>Front spec</b>A first-spend nudge within 7 days of delivery</li></ol>
-</section>
-  <p class="src" style="margin:1.5rem 0 1rem">Data as of <time id="as-of" datetime="2026-10-31">31 October 2026</time>. RBI publishes monthly card figures some weeks later, so newer months may exist.</p>
-  <div class="grid2">
-    <div class="panel"><h3>Cards outstanding</h3><p class="src">Millions, end of month</p><div id="a"></div></div>
-    <div class="panel"><h3>Spend per card</h3><p class="src">₹ per card per month = monthly spend ÷ cards outstanding</p><div id="b"></div></div>
-  </div>
-  <div class="prose">
-    <h2>What the data shows</h2>
-    <ul>
+</dl></div></section>
+<section class="row"><h2>What the data shows</h2><div><ul>
       <li><b>Issuance is steady.</b> Cards outstanding rose from 116.65 million in January to 126.72 million in October 2026, up 8.6%. By September the rise was 7.4%.</li>
       <li><b>Usage lagged until the festive season.</b> Monthly spend per card fell 5.0%, from ₹17,145 in January to ₹16,281 in September, and stayed below ₹17,000 every month from April.</li>
       <li><b>October rebounded.</b> Spend per card jumped to ₹19,334 as online festive sales began on 8 October. That is only about 3% above October 2025, so it looks more like a seasonal peak than a change in habit.</li>
@@ -174,8 +110,9 @@ a{text-underline-offset:3px}
       <li><b>Issuers differ a lot, and the gap holds over time.</b> An HDFC Bank card averaged ₹21,000–22,000 of spend a month in January and April 2026, while an Axis Bank card averaged under ₹14,500.</li>
       <li><b>Outside the festive month, the big four flatlined.</b> From January to April, spend per card fell at SBI Card, ICICI Bank and Axis Bank and rose only 1.5% at HDFC Bank, while each kept adding cards. October lifted all four, most of all Axis Bank (+25% on January), which also added the most cards that month.</li>
     </ul>
+    <div class="banks"><svg viewBox="0 0 700 340" role="img" aria-label="Spend per card in January, April and October 2026 for four issuers. All four rose in October. HDFC Bank stays highest and Axis Bank lowest."><line x1="70" x2="70" y1="24" y2="306"/><text class="m" x="70" y="328" text-anchor="middle">January</text><line x1="250" x2="250" y1="24" y2="306"/><text class="m" x="250" y="328" text-anchor="middle">April</text><line x1="590" x2="590" y1="24" y2="306"/><text class="m" x="590" y="328" text-anchor="middle">October</text><g data-b="HDFC Bank" style="--s:var(--teal)"><path pathLength="1" style="animation-delay:0.0s" d="M70 123.4L250 117.2L590 47.6"/><circle cx="70" cy="123.4" r="4.5" fill="var(--teal)"/><text x="70" y="113.4" text-anchor="middle">₹21,655</text><circle cx="250" cy="117.2" r="4.5" fill="var(--teal)"/><text x="250" y="107.2" text-anchor="middle">₹21,977</text><circle cx="590" cy="47.6" r="4.5" fill="var(--teal)"/><text x="598" y="51.6" text-anchor="start">₹25,589</text></g><g data-b="ICICI Bank" style="--s:var(--brass)"><path pathLength="1" style="animation-delay:0.12s" d="M70 179.6L250 214.6L590 135.3"/><circle cx="70" cy="179.6" r="4.5" fill="var(--brass)"/><text x="70" y="170.6" text-anchor="middle">₹18,742</text><circle cx="250" cy="214.6" r="4.5" fill="var(--brass)"/><text x="250" y="234.6" text-anchor="middle">₹16,927</text><circle cx="590" cy="135.3" r="4.5" fill="var(--brass)"/><text x="598" y="139.3" text-anchor="start">₹21,042</text></g><g data-b="SBI Card" style="--s:var(--ink)"><path pathLength="1" style="animation-delay:0.24s" d="M70 206.2L250 212.1L590 163.6"/><circle cx="70" cy="206.2" r="4.5" fill="var(--ink)"/><text x="70" y="224.2" text-anchor="middle">₹17,364</text><circle cx="250" cy="212.1" r="4.5" fill="var(--ink)"/><text x="250" y="202.1" text-anchor="middle">₹17,060</text><circle cx="590" cy="163.6" r="4.5" fill="var(--ink)"/><text x="598" y="167.6" text-anchor="start">₹19,571</text></g><g data-b="Axis Bank" style="--s:var(--coral)"><path pathLength="1" style="animation-delay:0.36s" d="M70 264.6L250 277.1L590 194.3"/><circle cx="70" cy="264.6" r="4.5" fill="var(--coral)"/><text x="70" y="282.6" text-anchor="middle">₹14,336</text><circle cx="250" cy="277.1" r="4.5" fill="var(--coral)"/><text x="250" y="295.1" text-anchor="middle">₹13,687</text><circle cx="590" cy="194.3" r="4.5" fill="var(--coral)"/><text x="598" y="198.3" text-anchor="start">₹17,983</text></g></svg><div class="keys" role="group" aria-label="Follow one issuer"><button type="button" data-b="HDFC Bank" aria-pressed="false" style="--s:var(--teal)"><i></i>HDFC Bank<small class="n">+18% Jan to Oct</small></button><button type="button" data-b="ICICI Bank" aria-pressed="false" style="--s:var(--brass)"><i></i>ICICI Bank<small class="n">+12% Jan to Oct</small></button><button type="button" data-b="SBI Card" aria-pressed="false" style="--s:var(--ink)"><i></i>SBI Card<small class="n">+13% Jan to Oct</small></button><button type="button" data-b="Axis Bank" aria-pressed="false" style="--s:var(--coral)"><i></i>Axis Bank<small class="n">+25% Jan to Oct</small></button></div></div>
     <div class="tablewrap"><table>
-      <thead><tr><th>Issuer · spend per card</th><th style="text-align:right">Jan 2026</th><th style="text-align:right">Apr 2026</th><th style="text-align:right">Oct 2026</th><th style="text-align:right">Jan → Apr</th><th style="text-align:right">Cards, Jan → Oct</th></tr></thead>
+      <thead><tr><th>Spend per card</th><th class="num">Jan 2026</th><th class="num">Apr 2026</th><th class="num">Oct 2026</th><th class="num">Jan → Apr</th><th class="num">Cards, Jan → Oct</th></tr></thead>
       <tbody>
         <tr><td>HDFC Bank</td><td class="num">₹21,655</td><td class="num">₹21,977</td><td class="num">₹25,589</td><td class="num">+1.5%</td><td class="num">+5.0%</td></tr>
         <tr><td>SBI Card</td><td class="num">₹17,364</td><td class="num">₹17,060</td><td class="num">₹19,571</td><td class="num">−1.8%</td><td class="num">+6.8%</td></tr>
@@ -184,14 +121,10 @@ a{text-underline-offset:3px}
       </tbody>
     </table></div>
     <p class="src">Spend per card = monthly spend ÷ cards outstanding, from RBI bank-wise data as reported by Business Standard (Jan), Angel One (Apr) and LoansJagat (Oct). October card counts were reported in crore to two decimals, so those rows are accurate to about ±0.5%. Data: <span class="mono">issuers.csv</span>.</p>
-    <div class="callout"><b>Reading this carefully.</b> Card spend is seasonal. March carries year-end corporate and tax payments, and in 2026 part of the festive spending moved from September into October. That is why I compare the trend across months and the same month year on year, not one month against the next. Diwali also moved from October in 2025 to November in 2026, so the November figures are needed to complete the festive picture. RBI publishes its bank-wise card statistics about a month in arrears — the October release came on 25 November 2026 — and November will be added here once it lands.</div>
-
-    <h2>The user problem</h2>
-    <p><b>Persona: Neha, 26, salaried, Pune.</b> She accepted a lifetime-free card through an app offer. She pays for groceries, auto rides and chai by scanning UPI QR codes from her debit account. The card stays in her wallet for the occasional online sale. She doesn't know her reward rate and worries about missing a due date.</p>
-    <p>For the bank, Neha is a cost: acquisition spend, a credit bureau pull and a card that earns almost nothing. RBI's 2022 card directions also mean a card left unactivated for 30 days needs her fresh consent to stay open, so the first weeks decide whether she becomes a customer at all.</p>
-
-    <h2>The product: a first-90-days activation journey</h2>
-    <div class="tablewrap"><table>
+    <div class="callout"><b>Reading this carefully.</b> Card spend is seasonal. March carries year-end corporate and tax payments, and in 2026 part of the festive spending moved from September into October. That is why I compare the trend across months and the same month year on year, not one month against the next. Diwali also moved from October in 2025 to November in 2026, so the November figures are needed to complete the festive picture. RBI publishes its bank-wise card statistics about a month in arrears — the October release came on 25 November 2026 — and November will be added here once it lands.</div></div></section>
+<section class="row"><h2>The user problem</h2><div><p><b>Persona: Neha, 26, salaried, Pune.</b> She accepted a lifetime-free card through an app offer. She pays for groceries, auto rides and chai by scanning UPI QR codes from her debit account. The card stays in her wallet for the occasional online sale. She doesn't know her reward rate and worries about missing a due date.</p>
+    <p>For the bank, Neha is a cost: acquisition spend, a credit bureau pull and a card that earns almost nothing. RBI's 2022 card directions also mean a card left unactivated for 30 days needs her fresh consent to stay open, so the first weeks decide whether she becomes a customer at all.</p></div></section>
+<section class="row"><h2>The product: a first-90-days activation journey</h2><div><div class="days"><div class="track" role="group" aria-label="The first 90 days"><button type="button" style="--d:0" aria-pressed="false" aria-controls="day0" aria-label="Day 0: Card arrives">0</button><button type="button" style="--d:7" aria-pressed="false" aria-controls="day7" aria-label="Day 7: First-spend nudge">7</button><button type="button" style="--d:20" aria-pressed="false" aria-controls="day20" aria-label="Day 20: Pick a category">20</button><button type="button" style="--d:30" aria-pressed="false" aria-controls="day30" aria-label="Day 30: First check">30</button><button type="button" style="--d:45" aria-pressed="false" aria-controls="day45" aria-label="Day 45: Plain-language first bill">45</button><button type="button" style="--d:90" aria-pressed="false" aria-controls="day90" aria-label="Day 90: The number that decides">90</button></div><div class="day" id="day0"><h3>Day 0: Card arrives</h3><p>Neha’s new card goes into her wallet and stays there. RBI rules mean a card not activated within 30 days needs the customer’s fresh consent to stay open.</p><p class="src">Measured: cards issued</p></div><div class="day" id="day7" hidden><h3>Day 7: First-spend nudge</h3><p>An app and SMS prompt within 7 days of delivery, tied to a small welcome cashback on the first three spends.</p><p class="src">Moves: share of cards with a spend in 30 days</p></div><div class="day" id="day20" hidden><h3>Day 20: Pick a category</h3><p>Neha chooses groceries, fuel or food delivery for boosted rewards in month one, so the card fits a habit she already has.</p><p class="src">Moves: transactions per active card</p></div><div class="day" id="day30" hidden><h3>Day 30: First check</h3><p>Is the card active? Has it been used three times? A group without the nudge shows what would have happened anyway.</p><p class="src">Measured: 30-day activation</p></div><div class="day" id="day45" hidden><h3>Day 45: Plain-language first bill</h3><p>A first statement that explains the due date, minimum due and interest in three lines, plus two reminders. The day depends on the billing date.</p><p class="src">Moves: early late payments, complaints</p></div><div class="day" id="day90" hidden><h3>Day 90: The number that decides</h3><p>Average spend per card in the first 90 days, read next to late payments. More spend with more late payments is not a win.</p><p class="src">North star, with its guardrail</p></div></div><p class="src">Example timings for a proposal. Press a day to read it.</p><div class="tablewrap"><table>
       <thead><tr><th>Feature</th><th>What it does</th><th>Metric it moves</th></tr></thead>
       <tbody>
         <tr><td>First-spend nudge</td><td>In-app and SMS prompt within 7 days of delivery, tied to a small welcome cashback on the first three spends.</td><td>% of cards with a spend in 30 days</td></tr>
@@ -201,12 +134,11 @@ a{text-underline-offset:3px}
       </tbody>
     </table></div>
     <p class="story">As a new cardholder, I want to know what my card is good for in my first week, so that I use it for something I already buy.</p>
-    <p class="story">As a new cardholder, I want a clear reminder before my first due date, so that I never pay a late fee by accident.</p>
-
+    <p class="story">As a new cardholder, I want a clear reminder before my first due date, so that I never pay a late fee by accident.</p></div></section>
 <details class="fold"><summary><h2>How I'd prioritise it</h2><small>RICE scores, 4 features</small></summary><div>
     <p>Illustrative RICE scores using my own assumptions for a mid-sized issuer adding about 150,000 cards a quarter. The method matters more than the numbers.</p>
     <div class="tablewrap"><table>
-      <thead><tr><th>Feature</th><th style="text-align:right">Reach / qtr</th><th style="text-align:right">Impact</th><th style="text-align:right">Confidence</th><th style="text-align:right">Effort (wks)</th><th style="text-align:right">RICE</th></tr></thead>
+      <thead><tr><th>Feature</th><th class="num">Reach / qtr</th><th class="num">Impact</th><th class="num">Confidence</th><th class="num">Effort (wks)</th><th class="num">RICE</th></tr></thead>
       <tbody>
         <tr><td>First-spend nudge</td><td class="num">150,000</td><td class="num">1</td><td class="num">80%</td><td class="num">3</td><td class="num">40,000</td></tr>
         <tr><td>Pick-your-category offer</td><td class="num">150,000</td><td class="num">2</td><td class="num">50%</td><td class="num">8</td><td class="num">18,750</td></tr>
@@ -215,14 +147,11 @@ a{text-underline-offset:3px}
       </tbody>
     </table></div>
 </div></details>
-
-  <h2>Success metrics</h2>
-    <ul>
+<section class="row"><h2>Success metrics</h2><div><ul>
       <li><b>North star:</b> average spend per card in the first 90 days.</li>
       <li><b>Input metrics:</b> 30-day activation rate, transactions per active card, share of cards with three or more spends in month one.</li>
       <li><b>Guardrails:</b> 90-day delinquency rate, complaints per 10,000 new cards, reward cost per activated card.</li>
-    </ul>
-
+    </ul></div></section>
 <details class="fold"><summary><h2>Risks</h2><small>Three</small></summary><div>
     <ul>
       <li>Over-nudging annoys customers and can look like pushing debt. Cap messages and let customers opt out in one tap.</li>
@@ -230,9 +159,8 @@ a{text-underline-offset:3px}
       <li>Spend growth that comes with higher delinquency is not a win. The guardrails above are reviewed weekly with the credit risk team.</li>
     </ul>
 </div></details>
-
-  <details class="drawer" id="next">
-    <summary>Trade-offs and next</summary>
+<details class="drawer" id="next">
+    <summary><h2>Trade-offs and next</h2><small>What I chose, and what I would do now</small></summary>
     <ul>
       <li><b>Cheapest first, not biggest.</b> The nudge needs about 3 weeks, against 8 for the category offer, but its ceiling is probably lower.</li>
       <li><b>Cashback on three spends, not one.</b> It costs more per card, but makes a one-off cashback grab less likely.</li>
@@ -246,7 +174,6 @@ a{text-underline-offset:3px}
     </ol>
     <p><b>I'd stop if</b> spend goes up but so do late payments, or if interviews show that people avoid the card on purpose.</p>
   </details>
-
 <details class="fold"><summary><h2 id="discovery">Discovery plan</h2><small>Hypotheses, interview guide</small></summary><div>
     <p>The data shows the gap; it doesn't show why. Before building anything, I would talk to 10 people who got a credit card in the last 12 months and rarely use it.</p>
     <div class="tablewrap"><table>
@@ -270,91 +197,62 @@ a{text-underline-offset:3px}
     </ol>
     <p class="src">Research status: not yet run. Findings and quotes will be added here.</p>
 </div></details>
-
 <details class="fold"><summary><h2>Method</h2><small>Sources and scripts</small></summary><div>
     <p>I compiled monthly cards outstanding and total spend for January–October 2026 from RBI's bank-wise card statistics as reported in the press, and calculated spend per card and a January-based index. The data and the script are in this folder (<span class="mono">data.csv</span>, <span class="mono">issuers.csv</span>, <span class="mono">issuers_apr2026.csv</span>, <span class="mono">analysis.py</span>), each row with its source link. The same numbers are queried in SQL in the <a href="https://abhinav-tarkar.github.io/sql/">data workbench</a>.</p>
 </div></details>
-
-  </div>
-
-  <nav class="nextup" aria-label="More projects"><div><span>Next project</span><a href="https://abhinav-tarkar.github.io/complaint-radar/">Complaint Radar</a></div><a href="https://abhinav-tarkar.github.io/#work">All projects</a></nav>
-  <footer>
+</main>
+<nav class="next" aria-label="More projects"><a href="https://abhinav-tarkar.github.io/complaint-radar/">Next project: Complaint Radar</a><a href="https://abhinav-tarkar.github.io/#work">All projects</a></nav>
+<footer>
     <p>Built by Abhinav Kumar Tarkar as a portfolio project. Data: RBI bank-wise ATM/POS/card statistics as reported by Business Standard, Angel One, Outlook Money, Tribune, Moneycontrol and MediaNama; CareEdge Ratings via Business Standard. Files in this folder: <span class="mono">data.csv</span>, <span class="mono">analysis.py</span>.</p>
   </footer>
 </div>
 <script>
-/* Tiny dependency-free SVG charts. Colors come from CSS tokens so both themes work. */
-(function(){
-  var NS = "http://www.w3.org/2000/svg";
-  function el(tag, attrs, parent){ var n=document.createElementNS(NS, tag); for(var k in attrs){ n.setAttribute(k, attrs[k]); } if(parent) parent.appendChild(n); return n; }
-  function txt(parent, x, y, s, anchor){ var t=el("text",{x:x,y:y,"text-anchor":anchor||"start"},parent); t.textContent=s; return t; }
-  function niceTicks(min, max, n){
-    var span=max-min||1, step=Math.pow(10, Math.floor(Math.log10(span/n))), err=span/n/step;
-    if(err>=7.5) step*=10; else if(err>=3.5) step*=5; else if(err>=1.5) step*=2;
-    var lo=Math.floor(min/step)*step, hi=Math.ceil(max/step)*step, out=[];
-    for(var v=lo; v<=hi+step/2; v+=step) out.push(+v.toFixed(6));
-    return out;
-  }
-  function fitW(host, o){ return o.width || Math.min(640, Math.max(300, host.clientWidth || 640)); }
-  function svgFor(host, w, h, label){ host.innerHTML=""; return el("svg",{viewBox:"0 0 "+w+" "+h, class:"chart", role:"img", "aria-label":label||""}, host); }
-
-  window.lineChart = function(host, o){
-    var W=fitW(host,o), H=o.height||260, m={t:16,r:o.right||60,b:28,l:o.left||44};
-    var all=[]; o.series.forEach(function(s){ all=all.concat(s.values); });
-    var ticks=niceTicks(o.min!=null?o.min:Math.min.apply(null,all), o.max!=null?o.max:Math.max.apply(null,all), o.ticks||4);
-    var y0=ticks[0], y1=ticks[ticks.length-1], n=o.labels.length;
-    var X=function(i){ return m.l + i*(W-m.l-m.r)/(n-1); }, Y=function(v){ return H-m.b - (v-y0)/(y1-y0)*(H-m.t-m.b); };
-    var svg=svgFor(host,W,H,o.label);
-    ticks.forEach(function(t){ el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),class:"grid"},svg); txt(svg,m.l-8,Y(t)+4,(o.fmt||String)(t),"end"); });
-    o.labels.forEach(function(l,i){ if(n<=10 || i%2===0) txt(svg,X(i),H-8,l,"middle"); });
-    o.series.forEach(function(s){
-      var d=s.values.map(function(v,i){ return (i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1); }).join(" ");
-      if(s.area){ el("path",{d:d+" L"+X(n-1)+" "+(H-m.b)+" L"+X(0)+" "+(H-m.b)+" Z", style:"fill:var("+s.color+");opacity:.10"},svg); }
-      el("path",{d:d, style:"fill:none;stroke:var("+s.color+");stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round"+(s.dash?";stroke-dasharray:5 5":"")},svg);
-      var lv=s.values[n-1];
-      el("circle",{cx:X(n-1),cy:Y(lv),r:4.5,style:"fill:var("+s.color+");stroke:var(--surface);stroke-width:2"},svg);
-      var t=txt(svg,X(n-1)+8,Y(lv)+4,(s.endFmt||o.endFmt||o.fmt||String)(lv)); t.setAttribute("style","fill:var("+s.color+");font-weight:600");
-    });
-  };
-
-  window.barChart = function(host, o){
-    var W=fitW(host,o), H=o.height||240, m={t:22,r:12,b:28,l:o.left||40};
-    var ticks=niceTicks(0, Math.max.apply(null,o.values), o.ticks||4), y1=ticks[ticks.length-1], n=o.values.length;
-    var bw=(W-m.l-m.r)/n, Y=function(v){ return H-m.b - v/y1*(H-m.t-m.b); };
-    var svg=svgFor(host,W,H,o.label);
-    ticks.forEach(function(t){ el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),class:"grid"},svg); txt(svg,m.l-8,Y(t)+4,(o.fmt||String)(t),"end"); });
-    o.values.forEach(function(v,i){
-      var hot = o.highlight!=null ? o.highlight===i : i===n-1;
-      el("rect",{x:m.l+i*bw+bw*.18, y:Y(v), width:bw*.64, height:H-m.b-Y(v), rx:3, style:"fill:var("+(hot?"--accent":"--line")+")"},svg);
-      if(hot || o.labelAll){ var t=txt(svg,m.l+i*bw+bw/2,Y(v)-6,(o.valFmt||o.fmt||String)(v),"middle"); if(hot) t.setAttribute("style","fill:var(--accent);font-weight:600"); }
-      txt(svg,m.l+i*bw+bw/2,H-8,o.labels[i],"middle");
-    });
-  };
-
-  window.hbarChart = function(host, o){
-    var W=fitW(host,o), rowH=o.rowH||40, lw=o.labelW||210, H=o.values.length*rowH+8, max=o.max||Math.max.apply(null,o.values);
-    var svg=svgFor(host,W,H,o.label);
-    o.values.forEach(function(v,i){
-      var y=i*rowH+6, hot=o.highlight===i, bw=(W-lw-70)*v/max;
-      var lt=txt(svg,0,y+rowH/2+1,o.labels[i]); lt.setAttribute("style","fill:var("+(hot?"--ink":"--muted")+");font-family:var(--f-body);font-size:13px"+(hot?";font-weight:600":""));
-      el("rect",{x:lw,y:y+6,width:W-lw-70,height:rowH-18,rx:3,style:"fill:var(--line);opacity:.45"},svg);
-      el("rect",{x:lw,y:y+6,width:Math.max(bw,2),height:rowH-18,rx:3,style:"fill:var("+(hot?"--signal":"--accent")+")"},svg);
-      var t=txt(svg,lw+bw+8,y+rowH/2+1,(o.fmt||String)(v)); t.setAttribute("style","fill:var("+(hot?"--signal":"--ink")+");font-weight:600");
-    });
-  };
-})();
-
-
-var m=["J","F","M","A","M","J","J","A","S","O"];
+// The checks in validate.py compare these two lists with data.csv.
 var cards=[116.65,117.70,118.63,119.44,120.50,121.60,122.86,124.05,125.30,126.72];
 var spend=[2.00,1.77,2.19,1.97,2.02,2.01,2.08,2.02,2.04,2.45];
-var ppc=spend.map(function(s,i){return Math.round(s*1e12/(cards[i]*1e6));});
-lineChart(document.getElementById("a"),{labels:m,series:[{values:cards,color:"--accent",area:true}],min:114,max:128,fmt:function(v){return v;},endFmt:function(v){return v.toFixed(1);},label:"Cards outstanding in millions"});
-lineChart(document.getElementById("b"),{labels:m,series:[{values:ppc,color:"--signal"}],min:14000,max:20000,left:56,right:80,fmt:function(v){return "₹"+(v/1000)+"k";},endFmt:function(v){return "₹"+v.toLocaleString("en-IN");},label:"Spend per card in rupees"});
-
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct"],FULL=["January","February","March","April","May","June","July","August","September","October"];
+const ppc=spend.map((s,i)=>Math.round(s*1e12/(cards[i]*1e6)));
+const inr=v=>"₹"+v.toLocaleString("en-IN"),pct=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)+"%";
+const VIEW={
+ ppc:{v:ppc,lo:14000,hi:20000,big:inr,ax:["₹20k","₹14k"],say:i=>`spent per card in ${FULL[i]}. `+(i?`${pct((ppc[i]/ppc[0]-1)*100)} against January.`:"The starting point.")+(i==9?" Festive sales month.":"")},
+ cards:{v:cards,lo:114,hi:128,big:v=>v.toFixed(2)+" mn",ax:["128 mn","114 mn"],say:i=>`cards in force at the end of ${FULL[i]}. `+(i?`${(cards[i]-cards[i-1]).toFixed(2)} mn more than in ${FULL[i-1]}.`:"The starting point.")},
+ spend:{v:spend,lo:1.6,hi:2.6,big:v=>"₹"+v.toFixed(2)+" lakh cr",ax:["₹2.6 L cr","₹1.6 L cr"],say:i=>`spent on all credit cards in ${FULL[i]}.`+(i==9?" The highest month here.":"")}};
+let view="ppc",at=8;
+const plot=$(".plot"),path=$("path",plot),dot=$(".dot"),x=i=>(i+.5)/10*100,y=(v,o)=>92-(v-o.lo)/(o.hi-o.lo)*84;
+function draw(save){
+  const o=VIEW[view];plot.dataset.view=view;
+  path.setAttribute("d",o.v.map((v,i)=>(i?"L":"M")+x(i)+" "+y(v,o).toFixed(2)).join(""));
+  dot.style.transform=`translate(${plot.clientWidth*x(at)/100}px,${plot.clientHeight*y(o.v[at],o)/100}px)`;
+  $("#big").textContent=o.big(o.v[at]);$("#say").textContent=o.say(at);
+  $("#hi").textContent=o.ax[0];$("#lo").textContent=o.ax[1];
+  $$(".pick").forEach((b,i)=>b.setAttribute("aria-pressed",i===at));$$(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));
+  $$(".cell").forEach(c=>c.classList.toggle("on",+c.dataset.i===at));const s=$(".slide input");s.value=at;s.setAttribute("aria-valuetext",FULL[at]+": "+o.big(o.v[at]));
+  if(save)history.replaceState(null,"",`#desk=${view},2026-${String(at+1).padStart(2,"0")}`);
+}
+function fromHash(){const m=location.hash.match(/^#desk=(ppc|cards|spend),2026-(\d\d)$/);if(m&&+m[2]>=1&&+m[2]<=10){view=m[1];at=+m[2]-1}}
+$(".grid").addEventListener("click",e=>{const b=e.target.closest(".pick");if(b){at=+b.dataset.i;draw(1)}});
+$(".grid").addEventListener("pointerover",e=>{const b=e.target.closest(".pick");if(b&&e.pointerType==="mouse"){at=+b.dataset.i;draw()}});
+$(".grid").addEventListener("focusin",e=>{const b=e.target.closest(".pick");if(b){at=+b.dataset.i;draw()}});
+$(".grid").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();$$(".pick")[Math.max(0,Math.min(9,at+d))].focus()});
+$(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){view=b.dataset.v;draw(1)}});
+$(".slide input").addEventListener("input",e=>{at=+e.target.value;draw()});$(".slide input").addEventListener("change",()=>draw(1));
+addEventListener("hashchange",()=>{fromHash();draw()});new ResizeObserver(()=>{dot.style.transition="none";draw();dot.offsetWidth;dot.style.transition=""}).observe(plot);fromHash();draw();
+// issuers: press one to follow it
+const keys=$(".keys"),svg=$(".banks svg");let one=null;
+keys.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;one=one===b.dataset.b?null:b.dataset.b;$$("button",keys).forEach(k=>k.setAttribute("aria-pressed",k.dataset.b===one));$$("g[data-b]",svg).forEach(g=>g.classList.toggle("off",!!one&&g.dataset.b!==one))});
+if("IntersectionObserver"in window)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){svg.classList.add("run");o.disconnect()}},{threshold:.35}).observe(svg);
+// ninety days
+const track=$(".track"),show=b=>{$$("button",track).forEach(k=>k.setAttribute("aria-pressed",k===b));track.style.setProperty("--at",b.style.getPropertyValue("--d")/90*100);$$(".day").forEach(d=>d.hidden=d.id!==b.getAttribute("aria-controls"))};
+["click","focusin","pointerover"].forEach(t=>track.addEventListener(t,e=>{const b=e.target.closest("button");if(b&&(t!=="pointerover"||e.pointerType==="mouse"))show(b)}));show($("button",track));
+// folded sections open when linked to
+const open=()=>{const t=/^#[\w-]+$/.test(location.hash)&&$(location.hash);const d=t&&t.closest("details");if(d){d.open=true;t.scrollIntoView()}};open();addEventListener("hashchange",open);
+let folded=[];addEventListener("beforeprint",()=>{folded=$$("details:not([open])");folded.forEach(d=>d.open=true)});addEventListener("afterprint",()=>folded.forEach(d=>d.open=false));
+// light and dark
+const T=$(".theme"),dark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches},name=()=>{T.textContent=dark()?"Light":"Dark";T.setAttribute("aria-label","Switch to "+(dark()?"light":"dark")+" mode")};name();
+T.addEventListener("click",()=>{const t=dark()?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}name()});
+})();
 </script>
-<script>(()=>{const o=()=>{const d=document.getElementById("next");if(location.hash==="#next"&&d)d.open=true};o();addEventListener("hashchange",o)})()</script>
-<script>(()=>{const f=document.querySelector(".b2f");if(!("IntersectionObserver"in window))return;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){f.classList.add("run");o.disconnect()}},{threshold:.4}).observe(f)})()</script>
-<script src="https://abhinav-tarkar.github.io/assets/study.js" defer></script>
 </body>
 </html>
